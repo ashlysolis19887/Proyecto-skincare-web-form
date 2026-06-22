@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skinko - Tienda de Skincare Coreano</title>
+    <!-- Enlace a Bootstrap 5 para el diseño profesional -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* ANIMACIÓN: Desplazamiento suave por las secciones de la página */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Estilos personalizados con tu nueva paleta en tonos celeste pastel */
+        body {
+            background-color: #f0f7fa; /* Fondo general celeste muy claro */
+            color: #2c4257; /* Texto principal en azul grisáceo para mejor lectura */
+        }
+        .navbar {
+            background-color: #d0e8f2 !important; /* Barra de navegación celeste pastel */
+        }
+        .navbar-brand, .nav-link {
+            color: #2c4257 !important;
+            font-weight: bold;
+        }
+        .btn-custom {
+            background-color: #7bc4e4; /* Botón celeste intermedio */
+            color: white;
+            border: none;
+            font-weight: 500;
+        }
+        .btn-custom:hover {
+            background-color: #55afda; /* Celeste un poco más oscuro al pasar el mouse */
+            color: white;
+        }
+        footer {
+            background-color: #d0e8f2; /* Footer combinando con la barra de navegación */
+            color: #2c4257;
+        }
+        .card-form {
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+        .img-skincare {
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+        /* Contenedor especial Flexbox para obligar a que estén lado a lado */
+        .flex-container-centella {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            gap: 30px;
+        }
+        .flex-col-texto {
+            flex: 1;
+            width: 50%;
+        }
+        .flex-col-imagen {
+            flex: 1;
+            width: 50%;
+        }
+        /* Estilos para las secciones de las líneas de productos */
+        .linea-section {
+            background-color: #ffffff;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+        .product-img-grid {
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        /* Estilos personalizados para que las preguntas del acordeón combinen con tu diseño */
+        .accordion-button:not(.collapsed) {
+            background-color: #e3f2fd !important;
+            color: #2c4257 !important;
+            box-shadow: none !important;
+        }
+        .accordion-button:focus {
+            box-shadow: none !important;
+            border-color: rgba(123, 196, 228, 0.5);
+        }
+
+        /* ESTILO DEL BOTÓN VOLVER ARRIBA (FLECHA FLOTANTE) */
+        #btnVolverArriba {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: none; /* Se oculta por defecto y aparece con JS al bajar la página */
+            z-index: 99;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #7bc4e4;
+            color: white;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        #btnVolverArriba:hover {
+            background-color: #55afda;
+            transform: scale(1.1); /* Efecto sutil de agrandado al pasar el mouse */
+        }
+        /* Dibujo estético de la flecha usando CSS puro sin librerías pesadas */
+        .flecha-arriba {
+            border: solid white;
+            border-width: 0 4px 4px 0;
+            display: inline-block;
+            padding: 5px;
+            transform: rotate(-135deg);
+            -webkit-transform: rotate(-135deg);
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Botón flotante para volver arriba -->
+    <button onclick="irArriba()" id="btnVolverArriba" title="Volver al inicio">
+        <i class="flecha-arriba"></i>
+    </button>
+
+    <!-- Menú de navegación Bootstrap -->
+    <nav class="navbar navbar-expand-lg shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Skinko</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#centella">¿Qué es Centella?</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#lineas">Nuestras Líneas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#faq">Preguntas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sección de Bienvenida (Inicio) - Con Botón de Acción Redondeado -->
+    <div id="inicio" class="container my-5 text-center">
+        <div class="p-5 bg-white rounded-3 shadow-sm">
+            <h1 class="display-5 fw-bold" style="color: #3fa2cf;">Bienvenidos a Skinko</h1>
+            <p class="col-md-8 fs-4 mx-auto text-muted mb-4">Tu rincón favorito para descubrir la magia y la frescura del cuidado de la piel coreano.</p>
+            <!-- Botón interactivo de llamado a la acción -->
+            <a href="#lineas" class="btn btn-custom btn-lg px-4 shadow-sm rounded-pill">Ver Líneas Especializadas</a>
+        </div>
+    </div>
+
+    <!-- SECCIÓN: ¿Qué es Centella? (Estructura fija Lado a Lado) -->
+    <div id="centella" class="container my-5">
+        <div class="flex-container-centella">
+            
+            <!-- Columna Izquierda: Texto -->
+            <div class="flex-col-texto">
+                <h2 class="fw-bold mb-3" style="color: #3fa2cf;">¿Qué es Centella?</h2>
+                <p style="line-height: 1.7; text-align: justify; font-size: 0.98rem; margin-bottom: 15px;">
+                    La centella asiática es una planta medicinal que se usa mucho en cosmética por su capacidad para calmar y reparar la piel de forma natural. Ayuda a reforzar su barrera protectora, reducir rojeces y aliviar irritaciones causadas por el sol o productos fuertes.
+                </p>
+                <p style="line-height: 1.7; text-align: justify; font-size: 0.98rem; margin-bottom: 0;">
+                    Estimula la producción de colágeno, lo que favorece la cicatrización de heridas y disminuye marcas de acné o estrías. Además, hidrata sin dejar sensación grasosa y combate la inflamación, siendo ideal para pieles sensibles, mixtas o con tendencia a brotes. Por todo esto, es uno de los ingredientes más seguros y completos para recuperar y mantener la piel sana y equilibrada.
+                </p>
+            </div>
+            
+            <!-- Columna Derecha: Imagen -->
+            <div class="flex-col-imagen">
+                <img src="imagenes/centella-global.jpg" alt="Productos de Centella Asiática Skinko" class="img-skincare">
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SECCIÓN: Líneas de Productos de Skin1004 -->
+    <div id="lineas" class="container my-5">
+        <h2 class="text-center fw-bold mb-5" style="color: #3fa2cf;">Descubrí Nuestras Líneas Especializadas</h2>
+
+        <!-- 1. Línea Centella Original (Marrón Claro) -->
+        <div class="linea-section mb-5">
+            <h3 class="fw-bold" style="color: #b08d57;">Marrón claro — Línea Centella Original</h3>
+            <p class="fs-5 mt-2">Es la línea insignia de Skin1004, formulada con centella asiática de Madagascar, la más potente para el cuidado de la piel.</p>
+            <p class="text-muted">Nació para ofrecer una solución suave y segura incluso para las pieles más delicadas o irritadas. Es la base ideal para empezar cualquier rutina, sin fragancias ni químicos agresivos.</p>
+            <ul class="mb-4">
+                <li>Cuenta con una concentración muy alta de centella, que calma rojeces y sensación de quemazón al instante.</li>
+                <li>Ayuda a regenerar la barrera protectora de la piel, haciéndola más fuerte frente a cambios de clima.</li>
+                <li>Disminuye las marcas post-acné y acelera la cicatrización de pequeñas heridas o irritaciones.</li>
+                <li>Sus productos son sencillos y potentes: limpiador, tónico, ampolla y crema, aptos para todo tipo de piel.</li>
+                <li>Perfecta si tu piel está sensible, estresada o si querés mantenerla sana y equilibrada a diario.</li>
+            </ul>
+            <!-- Contenedor para las 3 imágenes -->
+            <div class="row g-3">
+                <div class="col-4"><img src="imagenes/centella-marron.jpg" alt="Producto Marrón 1" class="product-img-grid"></div>
+                <div class="col-4"><img src="imagenes/centella-marron2.jpg" alt="Producto Marrón 2" class="product-img-grid"></div>
+                <div class="col-4"><img src="imagenes/centella-marron3.jpg" alt="Producto Marrón 3" class="product-img-grid"></div>
+            </div>
+        </div>
+
+        <!-- 2. Línea Poremizing (Rosa) -->
+        <div class="linea-section mb-5">
+            <h3 class="fw-bold" style="color: #d4a5b8;">Rosa — Línea Poremizing</h3>
+            <p class="fs-5 mt-2">Creada especialmente para pieles mixtas o grasas que sufren de poros muy visibles y textura irregular.</p>
+            <p class="text-muted">Mezcla la acción calmante de la centella con sal rosa del Himalaya para una limpieza profunda pero suave. Busca reducir la apariencia de los poros y controlar el brillo sin dejar la piel tirante ni seca.</p>
+            <ul class="mb-4">
+                <li>Regula la producción de grasa, evitando que se acumule y obstruya los poros a lo largo del día.</li>
+                <li>Elimina suavemente células muertas y residuos, dejando la piel más lisa y uniforme al tacto.</li>
+                <li>Ayuda a que los poros se vean más pequeños y menos marcados, mejorando el aspecto general.</li>
+                <li>Sus fórmulas son ligeras y de rápida absorción, ideales para usar tanto de día como de noche.</li>
+                <li>Recomendada si notás que tu piel brilla mucho en la zona T o que tenés poros dilatados en nariz y mejillas.</li>
+            </ul>
+            <!-- Contenedor para las 3 imágenes -->
+            <div class="row g-3">
+                <div class="col-4"><img src="imagenes/centella-rosado.jpg" alt="Producto Rosa 1" class="product-img-grid"></div>
+                <div class="col-4"><img src="imagenes/centella-rosado2.jpg" alt="Producto Rosa 2" class="product-img-grid"></div>
+                <div class="col-4"><img src="imagenes/centella-rosado3.jpg" alt="Producto Rosa 3" class="product-img-grid"></div>
+            </div>
+        </div>
+
+        <!-- 3. Línea Tea-Trica (Verde) -->
+        <div class="linea-section mb-5">
+            <h3 class="fw-bold" style="color: #5a9e70;">Verde — Línea Tea‑Trica</h3>
+            <p class="fs-5 mt-2">Está diseñada para combatir directamente las impurezas, brotes y la piel grasa o con acné activo.</p>
+            <p class="text-muted">Combina centella con aceite de árbol de té, conocido mundialmente por sus propiedades purificantes y antibacterianas. Alivia la inflamación y ayuda a que las espinillas sanen más rápido sin dejar marcas profundas.</p>
+            <ul class="mb-4">
+                <li>Reduce la hinchazón y el enrojecimiento de los brotes activos, calma la zona afectada al instante.</li>
+                <li>Regula el exceso de sebo, evitando que se formen nuevas obstrucciones y brotes repetidos.</li>
+                <li>Previene la aparición de marcas oscuras tras la curación de las espinillas, un problema muy común.</li>
+                <li>Texturas muy ligeras, no dejan sensación grasosa y son aptas para usar incluso bajo el protector solar.</li>
+                <li>La mejor opción si tenés acné activo, piel grasa o tendencia a sufrir brotes frecuentes.</li>
+            </ul>
+            <!-- Contenedor para las 3 imágenes -->
+            <div class="row g-3">
+                <div class="col-4"><img src="imagenes/centella-verde.jpg" alt="Producto Verde 1" class="product-img-grid"></div>
+                <div class="col-4"><img src="imagenes/centella-verde2.jpg" alt="Producto Verde 2" class="product-img-grid"></div>
+                <div class="col-4"><img src="imagenes/centella-verde3.jpg" alt="Producto Verde 3" class="product-img-grid"></div>
+            </div>
+        </div>
+
+        <!-- 4. Línea Hyalu-Cica (Azul) -->
+        <div class="linea-section mb-5">
+            <h3 class="fw-bold" style="color: #4a90e2;">Azul — Línea Hyalu‑Cica</h3>
+            <p class="fs-5 mt-2">Pensada para pieles que sienten tirantez, sequedad o que han perdido su frescura natural por el paso del tiempo o el clima.</p>
+            <p class="text-muted">Mezcla centella con ácido hialurónico de distintos tamaños, para hidratar tanto la superficie como las capas profundas de la piel. Devuelve la elasticidad y deja un aspecto relleno y saludable, sin dejar sensación pegajosa.</p>
+            <ul class="mb-4">
+                <li>Ofrece hidratación profunda y duradera, manteniendo la piel fresca y cómoda durante todo el día.</li>
+                <li>Alivia la sensación de tirantez y calma la piel que se ha secado por jabones fuertes o cambios bruscos.</li>
+                <li>Ayuda a rellenar pequeñas líneas finas causadas solo por la falta de hidratación, mejorando la textura.</li>
+                <li>Absorbe muy rápido, ideal para usar antes de maquillaje o para quienes prefieren texturas ligeras.</li>
+                <li>Perfecta para pieles secas, deshidratadas o que viven en ambientes secos o con mucho viento.</li>
+            </ul>
+            <!-- Contenedor para las 3 imágenes -->
+            <div class="row g-3">
+                <div class="col-4"><img src="imagenes/centella-celeste.jpg" alt="Producto Azul 1" class="product-img-grid"></div>
+                <div class="col-4"><img src="imagenes/centella-celeste2.jpg" alt="Producto Azul 2" class="product-img-grid"></div>
+                <div class="col-4"><img src="imagenes/centella-celeste3.jpg" alt="Producto Azul 3" class="product-img-grid"></div>
+            </div>
+        </div>
+
+        <!-- 5. Línea Probio-Cica (Marrón Oscuro) -->
+        <div class="linea-section mb-5">
+            <h3 class="fw-bold" style="color: #705335;">Marrón oscuro — Línea Probio‑Cica</h3>
+            <p class="fs-5 mt-2">Es la línea más completa y nutritiva, creada para fortalecer la piel desde adentro y protegerla de agresiones externas.</p>
+            <p class="text-muted">Utiliza centella fermentada y complejos probióticos para equilibrar la flora natural de la piel y hacerla mucho más resistente. Es ideal para pieles que necesitan una recuperación intensiva o que sufren de sensibilidad crónica.</p>
+            <ul class="mb-4">
+                <li>Nutre profundamente, aportando todos los elementos que la piel necesita para regenerarse bien.</li>
+                <li>Fortalece la barrera cutánea, reduciendo mucho la reacción frente a contaminación, frío o productos nuevos.</li>
+                <li>Mejora la firmeza y el aspecto general, ayudando también a las pieles maduras que buscan cuidado extra.</li>
+                <li>Sus fórmulas son ricas pero muy bien absorbidas, no dejan residuos y son muy suaves para pieles delicadas.</li>
+                <li>La mejor opción si tu piel es muy sensible, está muy dañada o querés un cuidado de alto rendimiento a largo plazo.</li>
+            </ul>
+            <!-- Contenedor para las 3 imágenes -->
+            <div class="row g-3">
+                <div class="col-4"><img src="imagenes/centella-marron-fuerte.jpg" alt="Producto Marrón Oscuro 1" class="product-img-grid"></div>
+                <div class="col-4"><img src="imagenes/centella-marron-fuerte2.jpg" alt="Producto Marrón Oscuro 2" class="product-img-grid"></div>
+                <div class="col-4"><img src="imagenes/centella-marron-fuerte3.jpg" alt="Producto Marrón Oscuro 3" class="product-img-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN INTERACTIVA: Preguntas Frecuentes (Ampliadas) -->
+    <div id="faq" class="container my-5">
+        <h2 class="text-center fw-bold mb-4" style="color: #3fa2cf;">Preguntas Frecuentes</h2>
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="accordion shadow-sm" id="accordionFAQ">
+                    
+                    <!-- Pregunta 1 -->
+                    <div class="accordion-item" style="border-radius: 15px 15px 0 0; overflow: hidden;">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button fw-bold text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" style="background-color: #ffffff;">
+                                ¿Hacen envíos a todo el país?
+                            </button>
+                        </h2>
+                        <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionFAQ">
+                            <div class="accordion-body bg-white text-muted">
+                                ¡Sí! Realizamos envíos rápidos y seguros a todas las provincias para que tus productos favoritos lleguen directo a tu puerta.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pregunta 2 -->
+                    <div class="accordion-item" style="border-radius: 0;">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" style="background-color: #ffffff;">
+                                ¿Los productos son aptos para pieles sensibles?
+                            </button>
+                        </h2>
+                        <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
+                            <div class="accordion-body bg-white text-muted">
+                                ¡Totalmente! Trabajamos con marcas como Skin1004 que basan sus fórmulas en la Centella Asiática de Madagascar, ideal para calmar, reparar y cuidar las pieles más delicadas[cite: 1].
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NUEVA Pregunta 3 -->
+                    <div class="accordion-item" style="border-radius: 0;">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" style="background-color: #ffffff;">
+                                ¿En qué orden se aplican los productos de una línea?
+                            </button>
+                        </h2>
+                        <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
+                            <div class="accordion-body bg-white text-muted">
+                                El orden básico ideal es: 1) Limpiador (para purificar), 2) Tónico (para preparar la piel), 3) Ampolla o Sérum (tratamiento profundo) y 4) Crema hidratante (para sellar toda la hidratación).
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NUEVA Pregunta 4 -->
+                    <div class="accordion-item" style="border-radius: 0 0 15px 15px; overflow: hidden;">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" style="background-color: #ffffff;">
+                                ¿Qué línea me recomiendan si tengo piel grasa y poros abiertos?
+                            </button>
+                        </h2>
+                        <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
+                            <div class="accordion-body bg-white text-muted">
+                                Te recomendamos mucho la **Línea Poremizing (Rosa)**, ya que está formulada con sal rosa del Himalaya para limpiar los poros en profundidad, regular el exceso de sebo y alisar la textura de la piel de forma sutil.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sección del Formulario de Contacto -->
+    <div id="contacto" class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6 card-form p-4">
+                <h2 class="text-center mb-4" style="color: #3fa2cf;">Escribinos</h2>
+                
+                <form id="contactForm" action="https://formsubmit.co/ashlysolis488@gmail.com" method="POST">
+                    <input type="hidden" name="_subject" value="Nuevo mensaje desde Skinko Web">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_next" value="https://TU_USUARIO_GITHUB.github.io/proyecto-web-form/">
+
+                    <div class="mb-3">
+                        <label for="nombre" class="form-label">Nombre Completo</label>
+                        <input type="text" name="nombre" id="nombre" class="form-control" placeholder="Ej: Ashley Solis" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Correo Electrónico</label>
+                        <input type="email" name="email" id="email" class="form-control" placeholder="nombre@correo.com" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="mensaje" class="form-label">Consulta o Mensaje</label>
+                        <textarea name="mensaje" id="mensaje" rows="4" class="form-control" placeholder="Dejanos tus dudas sobre nuestros productos..." required></textarea>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-custom btn-lg">Enviar Mensaje</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Pie de página (Footer) -->
+    <footer class="text-center p-4 mt-5">
+        <div class="container">
+            <p class="mb-1">&copy; 2026 Skinko Web - Todos los derechos reservados.</p>
+            <p class="small text-muted">E.P.E.T. N°1 - Jáchal | Adaptación del Ambiente de Trabajo</p>
+        </div>
+    </footer>
+
+    <!-- Scripts de Bootstrap y complementos -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+
+    <!-- SCRIPT DE JAVASCRIPT PERSONALIZADO PARA EL BOTÓN VOLVER ARRIBA -->
+    <script>
+        // Obtenemos el botón del HTML mediante su ID
+        let miBoton = document.getElementById("btnVolverArriba");
+
+        // Cuando el usuario hace scroll hacia abajo (200px desde el tope), se muestra el botón
+        window.onscroll = function() { funcionScroll() };
+
+        function funcionScroll() {
+            if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+                miBoton.style.display = "block"; // Aparece el botón
+            } else {
+                miBoton.style.display = "none";  // Se oculta arriba de todo
+            }
+        }
+
+        // Función que se ejecuta al hacer clic en la flecha para subir suavemente
+        function irArriba() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth' // Desplazamiento animado y suave
+            });
+        }
+    </script>
+</body>
+</html>
+</html>
